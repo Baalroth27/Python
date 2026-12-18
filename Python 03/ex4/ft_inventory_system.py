@@ -38,5 +38,8 @@ if __name__ == "__main__":
             if inv[item] < inv[least]:
                 least = item
         print(f"Item least abundant: {least} with quantity {inv[least]}")
-    inv.update({'magic_item': 1})
+    if 'magic_item' in inv:
+        print("Item 'magic_item' already in inventory")
+    else:
+        inv.update({'magic_item': 1})
     print(f"Updated inventory: {inv}")

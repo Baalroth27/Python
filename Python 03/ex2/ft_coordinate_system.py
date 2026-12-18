@@ -1,5 +1,8 @@
 import math
 
+MAX: float = 1e100
+MIN: float = -1e100
+
 
 def measure_distance(
         a: tuple[float, ...], b: tuple[float, ...] = (0.0, 0.0, 0.0)
@@ -17,7 +20,11 @@ def get_player_pos() -> tuple[float, ...]:
             coords: tuple[float, ...] = ()
             try:
                 for part in parts:
-                    coords += (float(part),)
+                    coord = float(part)
+                    if MIN < coord < MAX:
+                        coords += (coord,)
+                    else:
+                        raise ValueError("value out of range")
                 return coords
             except ValueError as e:
                 print(f"Error on parameter '{part}': {e}")
@@ -39,5 +46,5 @@ if __name__ == "__main__":
         pos_2 = get_player_pos()
         print(f"Distance between the 2 sets of coordinates:"
               f" {round(measure_distance(pos_1, pos_2), 4)}")
-    except EOFError:
+    except (EOFError, KeyboardInterrupt):
         print()
