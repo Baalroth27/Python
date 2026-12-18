@@ -35,16 +35,22 @@ if __name__ == "__main__":
             print("")
             print(transformed)
             print("---")
-            sys.stdout.write("Enter new file name (or empty): ")
-            sys.stdout.flush()
-            line = sys.stdin.readline()
+            try:
+                sys.stdout.write("Enter new file name (or empty): ")
+                sys.stdout.flush()
+                line = sys.stdin.readline()
+            except (EOFError, KeyboardInterrupt):
+                line = ""
             if line and line[-1] == '\n':
                 line = line[:-1]
             if line:
-                print(f"Saving data to '{line}'")
                 try:
-                    with open(line, "w") as new_file:
-                        new_file.write(transformed)
+                    print(f"Saving data to '{line}'")
+                    f = open(line, "w")
+                    try:
+                        f.write(transformed)
+                    finally:
+                        f.close()
                     print(f"Data saved in file '{line}'.")
                 except OSError as e:
                     print(f"[STDERR] Error opening file '{line}': {e}",

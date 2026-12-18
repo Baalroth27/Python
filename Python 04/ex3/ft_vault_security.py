@@ -29,10 +29,10 @@ if __name__ == "__main__":
     print(f"{secure_archive('/not/existing/file')}")
     print('')
     print("Using 'secure_archive' to read from an inaccessible file:")
-    print(f"{secure_archive('/etc/master.passwd')}")
+    print(f"{secure_archive('/etc/shadow')}")
     print('')
     print("Using 'secure_archive' to read from a regular file:")
-    result = secure_archive('ancient.fragment.txt')
+    result = secure_archive('ancient_fragment.txt')
     new_content = result[1]
     print(f"{result}")
     print('')
